@@ -5,6 +5,7 @@ from rest_framework.permissions import AllowAny
 from .serializers import RegisterSerializer
 from rest_framework import generics, permissions
 from .models import Task
+from .filters import TaskFilter
 from .serializers import TaskSerializer
 from django.utils import timezone
 from django.db.models import Count
@@ -25,7 +26,7 @@ class TaskListCreateView(generics.ListCreateAPIView):
     serializer_class = TaskSerializer
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [DjangoFilterBackend, SearchFilter]
-    filterset_fields = ['status', 'priority', 'tags', 'deadline']
+    filterset_class = TaskFilter 
     search_fields = ['title', 'description']
 
     def get_queryset(self):
