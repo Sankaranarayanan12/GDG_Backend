@@ -23,15 +23,17 @@ A Django REST API for managing tasks, tracking productivity, and providing analy
    - Most common priority
 - Logging for create, update, delete operations
 
-# API Endpoints:
-Method	Endpoint	Description	Auth Required
-POST	/api/register/	Create new user	No
-POST	/api/token/	Get JWT token	No
-POST	/api/token/refresh/	Refresh JWT token	No
-GET	/api/tasks/	List all tasks of logged-in user	Yes
-POST	/api/tasks/	Create a new task	Yes
-GET	/api/tasks/<id>/	Retrieve a task	Yes
-PUT	/api/tasks/<id>/	Update a task	Yes
-PATCH	/api/tasks/<id>/	Partially update a task	Yes
-DELETE	/api/tasks/<id>/	Delete a task	Yes
-GET	/api/dashboard/	Get aggregated task statistics	Yes
+## API Endpoints
+
+| Method | Endpoint               | Description                        | Authentication |
+|--------|------------------------|------------------------------------|----------------|
+| POST   | `/api/register/`       | Register a new user                | No             |
+| POST   | `/api/token/`          | Obtain JWT token                   | No             |
+| POST   | `/api/token/refresh/`  | Refresh JWT token                  | No             |
+| GET    | `/api/tasks/`          | List all tasks for logged-in user  | Yes            |
+| POST   | `/api/tasks/`          | Create a new task                  | Yes            |
+| GET    | `/api/tasks/<id>/`     | Retrieve a single task             | Yes            |
+| PUT    | `/api/tasks/<id>/`     | Update an entire task              | Yes            |
+| PATCH  | `/api/tasks/<id>/`     | Update part of a task              | Yes            |
+| DELETE | `/api/tasks/<id>/`     | Delete a task                      | Yes            |
+| GET    | `/api/dashboard/`      | Retrieve productivity dashboard    | Yes            |
