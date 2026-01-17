@@ -37,3 +37,13 @@ A Django REST API for managing tasks, tracking productivity, and providing analy
 | PATCH  | `/api/tasks/<id>/`     | Update part of a task              | Yes            |
 | DELETE | `/api/tasks/<id>/`     | Delete a task                      | Yes            |
 | GET    | `/api/dashboard/`      | Retrieve productivity dashboard    | Yes            |
+
+### Search & Filtering
+The `/api/tasks/` endpoint supports searching and filtering using query parameters:
+
+- `search` → Search by task title or description
+- `status` → Filter by task status (Pending, In Progress, Completed)
+- `priority` → Filter by priority (Low, Medium, High)
+- `deadline` → Filter by deadline date
+- `tags` → Filter by task tags
+
